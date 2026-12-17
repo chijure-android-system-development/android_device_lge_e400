@@ -41,7 +41,7 @@
 | Bluetooth             | ✅        | Verificado a mano (kernel del stock)  |
 | Datos móviles         | ✅        | Movistar PE: `rmnet0` conectado (EDGE), DNS/HTTP por la red móvil con el Wi-Fi apagado |
 | APN detectado         | ✅        | Movistar PE (`movistar.pe`) en `configs/apns-conf.xml`, copiado del stock |
-| SIM                   | ✅        | SIM Movistar: READY, registrada en la red (home, EDGE); SIM de otro operador: bloqueo de red del equipo (e0_mov_la). Llamadas y SMS sin probar |
+| SIM                   | ✅        | SIM Movistar: READY, registrada en la red (home, EDGE); SIM de otro operador: bloqueo de red del equipo (e0_mov_la) |
 | Radio FM              | ✅        | Sintoniza, suena por los audifonos con el volumen 0-15 como el stock y se apaga/enciende sin colgarse (requiere el kernel parcheado, `tools/patch_kernel_fm.py`) |
 | GPS                   | 🟡        | Detecta satélites pero no fija aún    |
 
@@ -87,8 +87,8 @@
 
 | Prueba               | Resultado | Comentario                        |
 |---------------------|-----------|-----------------------------------|
-| Llamadas             | ✅        | Se puede marcar y recibir         |
-| SMS                  | ✅        | Envío y recepción OK              |
+| Llamadas             | ✅        | Llamada saliente verificada (audio por el auricular); entrante sin probar |
+| SMS                  | ✅        | Envío y recepción verificados con la SIM Movistar (2026-12-17) |
 | Contactos            | ✅        | Funciona                          |
 | Navegador web        | ✅        | Abre Google, funciona             |
 | Calendario           | ✅        | Se puede agregar eventos          |

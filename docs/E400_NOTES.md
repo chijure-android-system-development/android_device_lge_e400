@@ -364,3 +364,18 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
   trafico DNS+HTTP por rmnet0 con el Wi-Fi apagado (el operador responde 307, redireccion del
   operador, no es de la ROM). Probado con framework.jar empujado; falta zip completo.
 - Pendiente: llamadas, SMS, MMS; el APN Internet del stock es solo `default` (el del C660 anade `supl`).
+
+
+### Telefonia verificada con SIM Movistar PE (2026-12-17)
+
+- Llamada saliente: DIAL -> DIALING -> ALERTING -> ACTIVE -> HANGUP, audio por el auricular
+  (setMode IN_CALL / SND_DEVICE_HANDSET), sin errores de audio. Durante la llamada el tracker
+  detiene y reanuda el poll de datos (EDGE no mantiene voz y datos a la vez).
+- SMS recibido: UNSOL_RESPONSE_NEW_SMS + SMS_ACKNOWLEDGE, guardado en mmssms.db. SMS enviado:
+  SEND_SMS con messageRef y errorCode -1 (sin error) en 3 s, guardado como enviado.
+- Ruido conocido: `RILJ: Unrecognized unsol response: 1053` (unsol del libril del stock que el RIL
+  de GB no conoce; se descarta sin efecto) y `ContactsProvider: bind failure` (sin cuentas Google).
+- Sin probar: llamada entrante, MMS, altavoz/Bluetooth en llamada.
+- LatinIME.apk del telefono estaba corrupto (testzip fallaba en META-INF/CERT.SF, md5 distinto del
+  del zip flasheado); sin el el teclado no se registraba. El resto de /system coincidia con el zip.
+  Se empujo el APK del zip del 17 dic (15 MB). El zip del 1 nov trae un LatinIME de 9,6 MB.
