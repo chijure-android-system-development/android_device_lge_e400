@@ -76,7 +76,8 @@
 
 | Prueba                     | Resultado | Comentario                         |
 |---------------------------|-----------|------------------------------------|
-| Sensor de proximidad      | 🟡        | No probado                         |
+| Sensor de proximidad      | ✅        | GP2AP (i2c 4-0044): apaga/enciende la pantalla en llamada (verificado) |
+| Brújula                   | 🟡        | BMM050 responde al cambiar la orientación (lectura cruda); sin probar en una app de brújula |
 | Acelerómetro              | ✅        | BMA250, rotación probada           |
 | Botón Power               | ✅        | Funciona                           |
 | Botones volumen           | ✅        | Funcionan                          |

@@ -434,3 +434,22 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
   (SDIO del Wi-Fi, ~1 cada 3 s: trafico de la conexion adb por Wi-Fi), el ultimo por rpcrotuer_smd_xprt.
 - El "no despierta siempre" del README no se reprodujo en esta prueba. Sin probar: standby largo
   (horas), con Wi-Fi apagado y con la SIM en espera; consumo en reposo.
+
+
+### Sensores: proximidad, brujula y acelerometro (2026-12-17)
+
+- Acelerometro BMA250: plano (2,-21,-251) -> de pie (-24,235,-6) (la gravedad pasa de z a y); WindowManager rota.
+- Proximidad GP2AP (`proximity_gp2ap`, i2c 4-0044, input event6, ABS_DISTANCE 0=cerca/1=lejos): el sensor
+  real es `/sys/devices/platform/i2c-gpio.4/i2c-4/4-0044/enable` (la ruta que tiene `sensord` cableada;
+  con `echo 1` genera eventos 0/1 e interrupciones `proximity_irq`). El P500 (Optimus One) usa el mismo
+  sensor en el mismo bus. Los `chmod` de `3-0044`/`5-0044` de init.e0.rc son los del stock y no cubren el
+  bus 4: no es la causa de nada (el stock es igual y `sensord` va como root).
+- VERIFICADO en llamada: al contestar, el sistema enciende el sensor (`prox_power_set() Power On`) y apaga
+  la pantalla con razon 4 (`power_screen_state [0,4,..]`) y la enciende al alejarlo; Power Off al colgar.
+- Falsa alarma: dos pruebas previas "fallaron" porque yo tenia `svc power stayon true` activado y/o el
+  telefono estaba horizontal (la app Phone no pide el wake lock de proximidad en horizontal ni con altavoz
+  o audifonos: PhoneApp.updateProximitySensorMode). No faltaba nada en el device tree.
+- Brujula BMM050 (`bmm_early_suspend` duerme el chip al apagar la pantalla): con la pantalla encendida
+  `op_mode=0` y `value_raw` cambia con la orientacion (-182,235,-347 plano / -227,186,-427 de pie); con la
+  pantalla apagada el valor se queda congelado. Sin probar en una app de brujula ni calibracion.
+- Trampa: no dejar `svc power stayon true` al probar el apagado de pantalla por proximidad.
