@@ -102,7 +102,7 @@
 | Multitarea básica             | ✅        | Dos apps sin lag                   |
 | Fluidez del launcher          | ✅        | Sin tirones                        |
 | Cuelgues en apps comunes      | ❌        | Algunas apps crashean (Camera)     |
-| Logcat sin errores críticos   | 🟡        | Warnings de Adreno (eglCreateImageKHR) |
+| Logcat sin errores críticos   | ✅        | Solo trazas `E/Adreno200-EGL: eglCreateImageKHR` del blob; no son fallos (ver docs/E400_NOTES.md) |
 
 ## 🔌 USB OTG (host)
 

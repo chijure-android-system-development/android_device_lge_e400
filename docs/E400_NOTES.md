@@ -329,3 +329,19 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
 - Boton Home "sin respuesta": falso positivo; el primer arranque tras un wipe tiene carga ~10.9 a los
   3 min. Con el sistema asentado responde bien.
 - Instalado con TWRP estable (kernel 2.6.38); el TWRP de kernel 3.4 rechaza el ext4 del zip y se reinicia.
+
+
+### E/Adreno200-EGL eglCreateImageKHR: ruido del blob, no es un bug (2026-12-17)
+
+- Salida: grupos de 6 lineas `E/Adreno200-EGL: eglCreateImageKHR 3835/3848/3861/3866/3892/3929,ret = N`
+  desde el hilo `SurfaceFlinger` de `system_server`. `N` es un contador que solo sube.
+- Origen: `TextureManager::initEglImage` (services/surfaceflinger/TextureManager.cpp) llama a
+  `eglCreateImageKHR` por cada buffer nuevo de una capa; el texto lo imprime
+  `libEGL_adreno200.so` (blob, trae `qeglTraceAPI_eglCreateImageKHR`) en llamadas correctas.
+- Evidencia de que no falla: 0 lineas `eglCreateImageKHR() failed` ni
+  `glEGLImageTargetTexture2DOES ... failed` de SurfaceFlinger (las que registraria SF si fallara),
+  capas y formatos normales en `dumpsys SurfaceFlinger`, sin efecto visible. ~83 grupos en ~9 min
+  (por buffer nuevo, no por cuadro).
+- El stock V10c hace lo mismo (stock-capture/e400/logcat_main.txt: 18 grupos, `ret` 35-52).
+- Decision: no se toca (blob propietario, el stock lo emite igual). Si algun dia aparece una linea
+  `failed` de SurfaceFlinger, ahi si hay un problema real de buffer/formato.
