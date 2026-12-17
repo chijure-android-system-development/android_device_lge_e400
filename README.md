@@ -70,7 +70,7 @@
 | Carga por USB                   | ✅        | Icono de carga se muestra        |
 | Carga con el teléfono apagado   | ✅        | Animación del stock (`chargerlogo` V10c) |
 | Nivel de batería correcto       | ✅        | Cambia de forma realista         |
-| Suspensión y despertar          | 🟡        | Se apaga pantalla pero no despierta siempre |
+| Suspensión y despertar          | ✅        | Suspensión profunda sin USB verificada (3 min, 70 ciclos suspend/resume sin errores); standby largo sin probar |
 
 ## 🎮 Sensores y botones
 

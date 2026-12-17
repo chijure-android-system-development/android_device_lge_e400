@@ -419,3 +419,18 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
   device 7 mMode 2; al colgar vuelve a Handset/NORMAL. La linea "set device to SND_DEVICE_HANDSET" que sale
   justo despues es msm72xx_enable_postproc desactivando el dispositivo anterior (solo conoce SPEAKER/HANDSET/
   HEADSET), no un error de ruteo. Pendiente de telefonia: solo Bluetooth en llamada (y MMS, que no se prueba).
+
+
+### Suspension profunda verificada (2026-12-17)
+
+- Con USB conectado el kernel no suspende (wakelock usb_bus_active; 0 'Entering mem sleep'). Prueba sin
+  USB: `adb tcpip 5555` + `adb connect <ip>:5555`, cable fuera, pantalla apagada 3 min 20 s
+  (15:05:14 -> 15:08:34), despertar con el boton. Ojo: con `service.adb.tcp.port` GB deja de atender por
+  USB; volver con `adb -s <ip>:5555 usb`. Si un escaneo de la red encuentra otro IP con el puerto 5555 abierto que pide
+  autorizacion, no es el E400 (el adbd de GB no autentica): no tocarlo.
+- Resultado: 70 ciclos `suspend: exit suspend, ret = 0`, ningun fallo/aborto/oops, late_resume completo
+  (mdp, msmfb, wlan, kgsl, bma250, mcs8000 tactil, bu61800 backlight), pantalla encendida
+  ([1,3] power_screen_state) y respuesta normal. 69 de los despertares fueron por el wakelock `mmc2`
+  (SDIO del Wi-Fi, ~1 cada 3 s: trafico de la conexion adb por Wi-Fi), el ultimo por rpcrotuer_smd_xprt.
+- El "no despierta siempre" del README no se reprodujo en esta prueba. Sin probar: standby largo
+  (horas), con Wi-Fi apagado y con la SIM en espera; consumo en reposo.
