@@ -1,3 +1,8 @@
+# APN list for this device (CM list + Movistar PE from the stock V10c). It must come
+# before gsm.mk: the build keeps the first copy rule for a given destination.
+PRODUCT_COPY_FILES += \
+    device/lge/e400/configs/apns-conf.xml:system/etc/apns-conf.xml
+
 # Include GSM stuff
 $(call inherit-product, vendor/cyanogen/products/gsm.mk)
 

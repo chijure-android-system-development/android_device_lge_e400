@@ -345,3 +345,22 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
 - El stock V10c hace lo mismo (stock-capture/e400/logcat_main.txt: 18 grupos, `ret` 35-52).
 - Decision: no se toca (blob propietario, el stock lo emite igual). Si algun dia aparece una linea
   `failed` de SurfaceFlinger, ahi si hay un problema real de buffer/formato.
+
+
+### Datos moviles: APN de Peru y formato de respuesta del RIL (2026-12-17)
+
+- Con la SIM Movistar actual el telefono SI registra (home, EDGE, 71606); los datos no conectaban.
+- Causa 1: `apns-conf.xml` de CM no tiene MCC 716. `configs/apns-conf.xml` = lista de CM + las 2
+  entradas de Movistar PE del stock V10c (Internet `movistar.pe`/PAP y MMS), enlazado con
+  `PRODUCT_COPY_FILES` en `cyanogen_e400.mk` ANTES de heredar `gsm.mk` (gana la primera regla de copia).
+- Causa 2: el libril del stock contesta SETUP_DATA_CALL y DATA_CALL_LIST_CHANGED con
+  `version, num, [status, cid, active, type, ifname, addresses, dnses, gateways]` (sin
+  suspendRetryTime; leido de un parcel crudo). `QualcommNoSimReadyRIL` lo leia con `responseStrings`
+  y `DataConnection.onSetupConnectionCompleted` fallaba con NumberFormatException (parseInt de
+  response[0]), dejando la red movil en CONNECTING. `LGEQualcommUiccRIL` intercepta solo
+  SETUP_DATA_CALL en `processSolicited` (devuelve {cid, ifname, ip}) y sobreescribe
+  `responseDataCallList`.
+- Verificado: `interface=rmnet0 ipAddress=... gateway=... DNS1/DNS2` en el log, estado CONNECTED y
+  trafico DNS+HTTP por rmnet0 con el Wi-Fi apagado (el operador responde 307, redireccion del
+  operador, no es de la ROM). Probado con framework.jar empujado; falta zip completo.
+- Pendiente: llamadas, SMS, MMS; el APN Internet del stock es solo `default` (el del C660 anade `supl`).

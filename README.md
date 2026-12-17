@@ -39,9 +39,9 @@
 |-----------------------|-----------|---------------------------------------|
 | Wi-Fi                 | ✅        | Se conecta y navega sin problemas     |
 | Bluetooth             | ✅        | Verificado a mano (kernel del stock)  |
-| Datos móviles         | 🟡        | Sin validar: ver fila de SIM          |
-| APN detectado         | 🟡        | Sin validar (necesita registro en red)|
-| SIM                   | 🟡        | SIM Movistar: READY/LOADED, registro denegado (¿SIM suspendida?); SIM de otro operador: bloqueo de red del equipo (e0_mov_la) |
+| Datos móviles         | ✅        | Movistar PE: `rmnet0` conectado (EDGE), DNS/HTTP por la red móvil con el Wi-Fi apagado |
+| APN detectado         | ✅        | Movistar PE (`movistar.pe`) en `configs/apns-conf.xml`, copiado del stock |
+| SIM                   | ✅        | SIM Movistar: READY, registrada en la red (home, EDGE); SIM de otro operador: bloqueo de red del equipo (e0_mov_la). Llamadas y SMS sin probar |
 | Radio FM              | ✅        | Sintoniza, suena por los audifonos con el volumen 0-15 como el stock y se apaga/enciende sin colgarse (requiere el kernel parcheado, `tools/patch_kernel_fm.py`) |
 | GPS                   | 🟡        | Detecta satélites pero no fija aún    |
 

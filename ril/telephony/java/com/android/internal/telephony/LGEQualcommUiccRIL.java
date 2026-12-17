@@ -19,6 +19,7 @@ package com.android.internal.telephony;
 import static com.android.internal.telephony.RILConstants.*;
 
 import android.content.Context;
+import android.os.AsyncResult;
 import android.os.Message;
 import android.os.Parcel;
 import android.util.Log;
@@ -228,5 +229,113 @@ public class LGEQualcommUiccRIL extends QualcommNoSimReadyRIL implements Command
         }
 
         return status;
+    }
+
+    // The stock libril (RIL version 6) answers SETUP_DATA_CALL and sends
+    // DATA_CALL_LIST_CHANGED as: version, num and, per call, status, cid, active, type,
+    // ifname, addresses, dnses, gateways (no suspendRetryTime; checked on a raw parcel).
+    // GB's DataConnection expects {cid, ifname, ip} strings for SETUP_DATA_CALL and the
+    // old {cid, active, type, apn, address} list, so the reply was misparsed
+    // (NumberFormatException in DataConnection.onSetupConnectionCompleted) and mobile
+    // data stayed in CONNECTING.
+    @Override
+    protected void
+    processSolicited(Parcel p) {
+        int pos = p.dataPosition();
+        int serial = p.readInt();
+        int error = p.readInt();
+        boolean setupDataCall = false;
+
+        synchronized (mRequestsList) {
+            for (RILRequest r : mRequestsList) {
+                if (r.mSerial == serial) {
+                    setupDataCall = (r.mRequest == RIL_REQUEST_SETUP_DATA_CALL);
+                    break;
+                }
+            }
+        }
+
+        if (setupDataCall && error == 0) {
+            RILRequest rr = findAndRemoveRequestFromList(serial);
+            if (rr != null) {
+                Object ret = null;
+                Throwable failure = null;
+                try {
+                    ret = responseSetupDataCall(p);
+                } catch (Throwable tr) {
+                    Log.w(LOG_TAG, rr.serialString() + "< SETUP_DATA_CALL exception, possible invalid RIL response", tr);
+                    failure = tr;
+                }
+
+                if (failure == null && ret == null) {
+                    // the call failed in the modem (status != 0)
+                    rr.onError(RILConstants.GENERIC_FAILURE, null);
+                    rr.release();
+                    return;
+                }
+
+                if (RILJ_LOGD && failure == null) {
+                    riljLog(rr.serialString() + "< " + requestToString(rr.mRequest)
+                            + " " + retToString(rr.mRequest, ret));
+                }
+                if (rr.mResult != null) {
+                    AsyncResult.forMessage(rr.mResult, ret, failure);
+                    rr.mResult.sendToTarget();
+                }
+                rr.release();
+                return;
+            }
+        }
+
+        p.setDataPosition(pos);
+        super.processSolicited(p);
+    }
+
+    protected Object
+    responseSetupDataCall(Parcel p) {
+        p.readInt();                       // RIL version
+        int num = p.readInt();
+        if (num < 1) {
+            return null;
+        }
+        int status = p.readInt();
+        int cid = p.readInt();
+        p.readInt();                       // active
+        p.readString();                    // type
+        String ifname = p.readString();
+        String addresses = p.readString();
+        p.readString();                    // dnses (net.<if>.dns* are set by the blob)
+        p.readString();                    // gateways
+        if (status != 0) {
+            return null;
+        }
+        String address = addresses != null ? addresses.split(" ")[0] : "";
+        return new String[] { Integer.toString(cid), ifname, address };
+    }
+
+    @Override
+    protected Object
+    responseDataCallList(Parcel p) {
+        p.readInt();                       // RIL version
+        int num = p.readInt();
+        ArrayList<DataCallState> response = new ArrayList<DataCallState>(num);
+
+        for (int i = 0; i < num; i++) {
+            DataCallState dataCall = new DataCallState();
+
+            p.readInt();                   // status
+            dataCall.cid = p.readInt();
+            dataCall.active = p.readInt();
+            dataCall.type = p.readString();
+            p.readString();                // ifname
+            String addresses = p.readString();
+            p.readString();                // dnses
+            p.readString();                // gateways
+            dataCall.address = addresses != null ? addresses.split(" ")[0] : null;
+
+            response.add(dataCall);
+        }
+
+        return response;
     }
 }
