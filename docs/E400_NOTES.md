@@ -413,3 +413,9 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
 - MMS: no se prueba (2026-12-17). No hay evidencia de que Movistar Peru siga ofreciendo MMS ni de que
   `mmsc.telefonicamovistar.com.pe:8088` (entrada del stock) siga vigente; es baja prioridad. La entrada
   APN de MMS queda incluida tal cual. Sin probar tampoco: audio por altavoz/Bluetooth en llamada.
+
+- Altavoz en llamada verificado (2026-12-17, el usuario lo oyo fuerte): setForceUse -> routing=16384
+  (DEVICE_OUT_SPEAKER_IN_CALL, 0x4000) -> AudioHardware.cpp:1723 SND_DEVICE_SPEAKER_IN_CALL, doAudioRouteOrMute
+  device 7 mMode 2; al colgar vuelve a Handset/NORMAL. La linea "set device to SND_DEVICE_HANDSET" que sale
+  justo despues es msm72xx_enable_postproc desactivando el dispositivo anterior (solo conoce SPEAKER/HANDSET/
+  HEADSET), no un error de ruteo. Pendiente de telefonia: solo Bluetooth en llamada (y MMS, que no se prueba).

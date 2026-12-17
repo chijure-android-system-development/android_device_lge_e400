@@ -87,7 +87,7 @@
 
 | Prueba               | Resultado | Comentario                        |
 |---------------------|-----------|-----------------------------------|
-| Llamadas             | ✅        | Saliente y entrante verificadas (timbre, contestar, audio por el auricular, colgar) |
+| Llamadas             | ✅        | Saliente y entrante verificadas (timbre, contestar, audio por el auricular y por el altavoz, colgar); Bluetooth en llamada sin probar |
 | SMS                  | ✅        | Envío y recepción verificados con la SIM Movistar (2026-12-17) |
 | Contactos            | ✅        | Funciona                          |
 | Navegador web        | ✅        | Abre Google, funciona             |
