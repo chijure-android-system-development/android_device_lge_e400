@@ -401,3 +401,7 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
   sin FATAL, SystemUI y teclado OK (verificado por el usuario), registro y datos moviles OK.
 - Flasheo: `/emmc` estaba al 94 % y `adb push` falla en silencio; usar `/mnt/extra-sd` (en TWRP
   `/external_sd`). No encadenar comandos `twrp` justo tras `install`.
+
+
+- SIM en caliente: no aplica al E400 (la SIM esta bajo la bateria; hay que apagar para cambiarla).
+  El fix de `responseIccCardStatus` (indice -1) queda como robustez, sin prueba de reinsercion.
