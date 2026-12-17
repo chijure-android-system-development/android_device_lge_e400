@@ -379,3 +379,25 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
 - LatinIME.apk del telefono estaba corrupto (testzip fallaba en META-INF/CERT.SF, md5 distinto del
   del zip flasheado); sin el el teclado no se registraba. El resto de /system coincidia con el zip.
   Se empujo el APK del zip del 17 dic (15 MB). El zip del 1 nov trae un LatinIME de 9,6 MB.
+
+
+### Zip del 2026-12-17: R.java vieja en un arbol compartido (2026-12-17)
+
+- Sintoma: tras flashear, la barra de estado no arrancaba. `SystemUI` caia en
+  `StatusBarService` con `Resources$NotFoundException: res/drawable-ldpi/stat_wifi_off.png ...
+  .xml extension required` (`StatusBarIconView` hace `res.getColor(R.drawable.notification_number_text_color)`).
+- Causa: `out/target/common/obj` se comparte entre dispositivos. El `R.stamp` de SystemUI era del
+  10-nov (otra build) y el `classes.dex` se compilo con IDs de esa R.java, mientras que
+  `resources.arsc` quedo identico al de la build buena del 1-nov. Afectados: SystemUI, Phone, Camera
+  y LatinIME (mismo arsc, dex distinto).
+- Receta: antes de compilar el E400 sobre un `out/` usado por otro dispositivo, borrar
+  `out/target/common/obj/APPS/<app>_intermediates` y `out/target/product/e400/obj/APPS/<app>_intermediates`
+  (y el `system/app/<app>.apk`) de los apps afectados, y recompilar.
+- Validacion: comparar `classes.dex`/`resources.arsc` de cada apk del zip contra una build buena
+  (mismo arsc y dex distinto = sospechoso), `zipfile.testzip` de todos los apk, y tras flashear
+  `logcat -d | grep -c "FATAL EXCEPTION"` = 0 y `dumpsys activity services com.android.systemui`.
+- Zip bueno: cm-7-20261217-UNOFFICIAL-e400.zip, md5 6fe828ba98d1a51edaed68409d3d7b00,
+  84131905 B. Flasheado por la microSD sin wipe de datos; 359 archivos de /system iguales al zip,
+  sin FATAL, SystemUI y teclado OK (verificado por el usuario), registro y datos moviles OK.
+- Flasheo: `/emmc` estaba al 94 % y `adb push` falla en silencio; usar `/mnt/extra-sd` (en TWRP
+  `/external_sd`). No encadenar comandos `twrp` justo tras `install`.
