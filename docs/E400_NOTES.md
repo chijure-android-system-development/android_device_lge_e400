@@ -405,3 +405,7 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
 
 - SIM en caliente: no aplica al E400 (la SIM esta bajo la bateria; hay que apagar para cambiarla).
   El fix de `responseIccCardStatus` (indice -1) queda como robustez, sin prueba de reinsercion.
+
+- Llamada entrante verificada (2026-12-17): UNSOL_CALL_RING -> INCOMING (mt, cli=1) -> setMode RINGTONE
+  -> ANSWER -> ACTIVE (IN_CALL) -> HANGUP (NORMAL); una entrante sin contestar queda INCOMING_MISSED.
+  Sin FATAL. Pendiente de telefonia: MMS y audio por altavoz/Bluetooth en llamada.
