@@ -409,3 +409,7 @@ Requiere el kernel parcheado (`kernel`, generado con `tools/patch_kernel_fm.py`)
 - Llamada entrante verificada (2026-12-17): UNSOL_CALL_RING -> INCOMING (mt, cli=1) -> setMode RINGTONE
   -> ANSWER -> ACTIVE (IN_CALL) -> HANGUP (NORMAL); una entrante sin contestar queda INCOMING_MISSED.
   Sin FATAL. Pendiente de telefonia: MMS y audio por altavoz/Bluetooth en llamada.
+
+- MMS: no se prueba (2026-12-17). No hay evidencia de que Movistar Peru siga ofreciendo MMS ni de que
+  `mmsc.telefonicamovistar.com.pe:8088` (entrada del stock) siga vigente; es baja prioridad. La entrada
+  APN de MMS queda incluida tal cual. Sin probar tampoco: audio por altavoz/Bluetooth en llamada.
