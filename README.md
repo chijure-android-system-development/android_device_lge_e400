@@ -29,6 +29,13 @@ This branch builds CM10.1 for the E400 on top of the Qualcomm 3.4 kernel
 (`chijure-android-system-development/lge-kernel-lproj`, branch
 `android-msm-3.4-jb4.2-e0`). `kernel` is the prebuilt zImage of that tree.
 
+Status: **beta** (last tested build: 2026-11-03).
+
+The proprietary blobs go in `vendor/lge/e400`
+(`android_vendor_lge_e400`). Some of them are not plain copies from the stock
+ROM (JB Adreno libraries, patched camera HAL), so do not run
+`extract-files.sh` over that tree: it deletes `proprietary/` first.
+
 Local manifest entry for the extra project (`.repo/local_manifests/e400.xml`):
 
 ```xml
@@ -41,9 +48,9 @@ Build: `lunch cm_e400-userdebug && make -j8 otapackage`.
 
 ### What works
 
-Boot, WiFi, Bluetooth, speaker/headset audio, GPS HAL, sensors, zram (80 MB,
-`prebuilt/30zram`), USB mass storage screen laid out for 240x320, stock LG
-charging animation, USB OTG host (see below).
+Boot, WiFi, Bluetooth (basic), speaker/headset audio, GPS, sensors, photo
+capture (2048x1536), zram (80 MB, `prebuilt/30zram`), USB mass storage screen
+laid out for 240x320, stock LG charging animation, USB OTG host (see below).
 
 ### Charger mode
 
@@ -69,11 +76,23 @@ different OTG adapters) and the VBUS enable GPIO (141) cannot be requested, so:
   `storage_list.xml` lists it in Settings. Mouse (HID) tested, keyboard not.
 - host mode disables VBUS/ID detection, so it resets on reboot.
 
+### Camera
+
+The stock camera HAL expects a 3-fd gralloc `private_handle_t`. The blob is
+patched with `camerawrapper/patch-vendor-camera.py`, and `camerawrapper/`
+adjusts the recording parameters. The Hi351 is fixed focus and there is no
+front camera.
+
 ### Known issues
 
-- With the 3.4 kernel the phone resets silently about 610 s after boot (the
-  2.6.38 kernel with the same ramdisk does not). Not caused by charger, idle,
-  modem, userspace or the LGE/MSM config options tried; see the investigation
-  notes in the kernel work tree.
-- Camera preview works for ~10 s (gralloc `private_handle_t` ABI, 3 fds).
-- A2DP, proximity sensor, FM and telephony (SIM-locked test phone) pending.
+- Video records at 352x288 only (the software H.264 encoder fails at 640x480).
+  Stopping a recording sometimes needs a second tap.
+- Screen rotation and the proximity sensor during calls are not confirmed in
+  real use.
+- SIM and calls are untested (the test phone is SIM-locked).
+- A2DP and FM radio are pending.
+
+### Resets about 10 minutes after boot
+
+Seen on the test phone during the 3.4 bring-up. They stopped after restoring
+the full stock firmware (modem/NV) and installing CM10.1 again.
