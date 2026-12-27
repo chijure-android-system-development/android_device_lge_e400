@@ -1,2 +1,4 @@
-dev_mount sdcard /storage/sdcard0 auto /devices/platform/goldfish_mmc.0 /devices/platform/msm_sdcc.1/mmc_host/mmc0
+# internal eMMC (mmcblk0p20) and microSD
+dev_mount sdcard /storage/sdcard0 20 /devices/platform/msm_sdcc.3/mmc_host
+dev_mount extsd /storage/sdcard1 auto /devices/platform/msm_sdcc.1/mmc_host
 dev_mount usbdisk /storage/usbdisk auto /devices/platform/msm_hsusb_host.0
