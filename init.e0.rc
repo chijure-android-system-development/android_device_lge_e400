@@ -226,9 +226,6 @@ service sensord /system/bin/sh -c "umask 0; exec /system/bin/sensord"
    oneshot
 ## LGE_CHANGE_E
 
-on property:gsm.version.baseband=""
-    exec /system/bin/hwprops
-
 ## WLAN
 service wpa_supplicant /system/bin/logwrapper /system/bin/wpa_supplicant -Dwext -iwlan0 -c/data/misc/wifi/wpa_supplicant.conf
     class late_start

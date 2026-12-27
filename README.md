@@ -27,24 +27,26 @@ Release Date | January 2012
 
 This branch builds CM10.1 for the E400 on top of the Qualcomm 3.4 kernel
 (`chijure-android-system-development/lge-kernel-lproj`, branch
-`android-msm-3.4-jb4.2-e0`). `kernel` is the prebuilt zImage of that tree.
+`android-msm-3.4-jb4.2-e0`), built from source together with the ROM. It must be
+checked out in `kernel/lge/e400` (see the local manifest below). The WiFi driver,
+`prebuilt/wlan.ko`, is still a binary: it only loads while the kernel keeps the
+release string `3.4.0-perf-g22f2f4c` and the same symbol versions.
 
 Status: **beta** (last tested build: 2026-12-27).
-
-`cm.dependencies` is empty on purpose: if `kernel/lge/e400` exists, CM builds it
-instead of using the prebuilt 3.4 `kernel`, so keep that directory absent.
 
 The proprietary blobs go in `vendor/lge/e400`
 (`android_vendor_lge_e400`). Some of them are not plain copies from the stock
 ROM (JB Adreno libraries, patched camera HAL), so do not run
 `extract-files.sh` over that tree: it deletes `proprietary/` first.
 
-Local manifest entry for the extra project (`.repo/local_manifests/e400.xml`):
+Local manifest entries (`.repo/local_manifests/e400.xml`):
 
 ```xml
 <remote name="chijure" fetch="https://github.com/chijure-android-system-development" />
 <project path="packages/apps/OtgSwitch" name="android_packages_apps_OtgSwitch"
          remote="chijure" revision="jellybean" />
+<project path="kernel/lge/e400" name="lge-kernel-lproj"
+         remote="chijure" revision="android-msm-3.4-jb4.2-e0" />
 ```
 
 Build: `lunch cm_e400-userdebug && make -j8 otapackage`.
