@@ -29,7 +29,10 @@ This branch builds CM10.1 for the E400 on top of the Qualcomm 3.4 kernel
 (`chijure-android-system-development/lge-kernel-lproj`, branch
 `android-msm-3.4-jb4.2-e0`). `kernel` is the prebuilt zImage of that tree.
 
-Status: **beta** (last tested build: 2026-11-03).
+Status: **beta** (last tested build: 2026-12-27).
+
+`cm.dependencies` is empty on purpose: if `kernel/lge/e400` exists, CM builds it
+instead of using the prebuilt 3.4 `kernel`, so keep that directory absent.
 
 The proprietary blobs go in `vendor/lge/e400`
 (`android_vendor_lge_e400`). Some of them are not plain copies from the stock
@@ -89,7 +92,10 @@ front camera.
   Stopping a recording sometimes needs a second tap.
 - Screen rotation and the proximity sensor during calls are not confirmed in
   real use.
-- SIM and calls are untested (the test phone is SIM-locked).
+- Radio uses the stock V10c (Gingerbread) userspace from the vendor tree; two of
+  its blobs are binary patched (ICU symbol names and the `RIL_Dial` layout).
+  Tested on an E400g: registration, outgoing call up to ringing and an incoming
+  call with audio. SMS and mobile data are untested.
 - A2DP and FM radio are pending.
 
 ### Resets about 10 minutes after boot

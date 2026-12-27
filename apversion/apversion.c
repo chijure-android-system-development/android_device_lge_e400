@@ -84,8 +84,8 @@ retry:
             *result++;
             *--readbuf='\0';
 
-            /* The baseband string begins with LGP */
-            if (0 == strncmp(result, "LGP", 3)) {
+            /* The baseband string begins with LG (LGP..., LGE400g...) */
+            if (0 == strncmp(result, "LG", 2)) {
                 property_set("gsm.version.baseband", result);
                 //printf("%s\n",result);
                 return 0;
