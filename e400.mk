@@ -99,6 +99,10 @@ PRODUCT_PACKAGES += \
     audio.primary.msm7x27a \
     audio_policy.msm7x27a
 
+# Bluetooth audio (A2DP) HAL from bluedroid
+PRODUCT_PACKAGES += \
+    audio.a2dp.default
+
 # Charger mode: the bootloader boots with lge.reboot=pwroff after a forced
 # power-off; init runs the stock LG chargerlogo with its original .rle images
 # (taken from CM7) instead of AOSP's /charger
