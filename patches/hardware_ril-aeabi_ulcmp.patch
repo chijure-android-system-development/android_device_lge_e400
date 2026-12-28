@@ -1,0 +1,33 @@
+diff --git a/libril/Android.mk b/libril/Android.mk
+index 1f71cb5..7965611 100644
+--- a/libril/Android.mk
++++ b/libril/Android.mk
+@@ -7,7 +7,8 @@ include $(CLEAR_VARS)
+ 
+ LOCAL_SRC_FILES:= \
+     ril.cpp \
+-    ril_event.cpp
++    ril_event.cpp \
++    aeabi_ulcmp.c
+ 
+ LOCAL_SHARED_LIBRARIES := \
+     libutils \
+diff --git a/libril/aeabi_ulcmp.c b/libril/aeabi_ulcmp.c
+new file mode 100644
+index 0000000..3116df7
+--- /dev/null
++++ b/libril/aeabi_ulcmp.c
+@@ -0,0 +1,13 @@
++/* Provided for the proprietary qcril blobs: old toolchains emitted calls to
++ * __aeabi_ulcmp and the JB libc no longer exports it. Built with 32-bit
++ * compares only, so the compiler can't turn it into a call to itself. */
++int __attribute__((visibility("default"), used)) __aeabi_ulcmp(unsigned long long a, unsigned long long b)
++{
++    unsigned int ah = a >> 32, bh = b >> 32;
++    unsigned int al = (unsigned int)a, bl = (unsigned int)b;
++    if (ah != bh)
++        return ah < bh ? -1 : 1;
++    if (al != bl)
++        return al < bl ? -1 : 1;
++    return 0;
++}

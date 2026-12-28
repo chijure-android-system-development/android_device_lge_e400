@@ -104,3 +104,10 @@ front camera.
 
 Seen on the test phone during the 3.4 bring-up. They stopped after restoring
 the full stock firmware (modem/NV) and installing CM10.1 again.
+
+## Platform patch needed for the radio
+
+The stock V10c `libril-qc-1.so` imports `__aeabi_ulcmp`, which the Jelly Bean
+libc no longer exports. Apply the patch before building, from the top of the tree:
+
+    git -C hardware/ril apply ../../device/lge/e400/patches/hardware_ril-aeabi_ulcmp.patch
