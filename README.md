@@ -53,7 +53,7 @@ Build: `lunch cm_e400-userdebug && make -j8 otapackage`.
 
 ### What works
 
-Boot, WiFi, Bluetooth (basic), speaker/headset audio, GPS, sensors, photo
+Boot, WiFi, Bluetooth (music over A2DP and calls through a headset), speaker/headset audio, GPS, sensors, photo
 capture (2048x1536), zram (80 MB, `prebuilt/30zram`), USB mass storage screen
 laid out for 240x320, stock LG charging animation, USB OTG host (see below).
 
@@ -98,7 +98,7 @@ front camera.
   its blobs are binary patched (ICU symbol names and the `RIL_Dial` layout).
   Tested on an E400g: registration, outgoing call up to ringing and an incoming
   call with audio. SMS and mobile data are untested.
-- A2DP and FM radio are pending.
+- FM radio is pending.
 
 ### Resets about 10 minutes after boot
 
