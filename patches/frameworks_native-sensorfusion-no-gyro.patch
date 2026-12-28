@@ -1,0 +1,26 @@
+diff --git a/services/sensorservice/SensorFusion.cpp b/services/sensorservice/SensorFusion.cpp
+index d23906dea..8764c2d5c 100644
+--- a/services/sensorservice/SensorFusion.cpp
++++ b/services/sensorservice/SensorFusion.cpp
+@@ -93,7 +93,10 @@ status_t SensorFusion::activate(void* ident, bool enabled) {
+ 
+     mSensorDevice.activate(ident, mAcc.getHandle(), enabled);
+     mSensorDevice.activate(ident, mMag.getHandle(), enabled);
+-    mSensorDevice.activate(ident, mGyro.getHandle(), enabled);
++    // no gyroscope: legacy virtual sensors still use the accelerometer and
++    // compass, and SensorDevice aborts on a handle it does not know
++    if (mGyro.getType() == SENSOR_TYPE_GYROSCOPE)
++        mSensorDevice.activate(ident, mGyro.getHandle(), enabled);
+ 
+     const bool newState = mClients.size() != 0;
+     if (newState != mEnabled) {
+@@ -109,7 +112,8 @@ status_t SensorFusion::activate(void* ident, bool enabled) {
+ status_t SensorFusion::setDelay(void* ident, int64_t ns) {
+     mSensorDevice.setDelay(ident, mAcc.getHandle(), ns);
+     mSensorDevice.setDelay(ident, mMag.getHandle(), ms2ns(20));
+-    mSensorDevice.setDelay(ident, mGyro.getHandle(), mTargetDelayNs);
++    if (mGyro.getType() == SENSOR_TYPE_GYROSCOPE)
++        mSensorDevice.setDelay(ident, mGyro.getHandle(), mTargetDelayNs);
+     return NO_ERROR;
+ }
+ 

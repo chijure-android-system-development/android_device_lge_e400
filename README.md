@@ -111,3 +111,11 @@ The stock V10c `libril-qc-1.so` imports `__aeabi_ulcmp`, which the Jelly Bean
 libc no longer exports. Apply the patch before building, from the top of the tree:
 
     git -C hardware/ril apply ../../device/lge/e400/patches/hardware_ril-aeabi_ulcmp.patch
+
+## Platform patch for the sensors
+
+The phone has no gyroscope, but CM's legacy virtual sensors (gravity, linear
+acceleration, rotation vector) still tried to enable it, and `system_server`
+aborted as soon as an app asked for one of them. Apply before building:
+
+    git -C frameworks/native apply ../../device/lge/e400/patches/frameworks_native-sensorfusion-no-gyro.patch
