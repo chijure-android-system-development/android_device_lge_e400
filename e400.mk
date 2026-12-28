@@ -99,6 +99,11 @@ PRODUCT_PACKAGES += \
     audio.primary.msm7x27a \
     audio_policy.msm7x27a
 
+# WiFi hotspot
+PRODUCT_PACKAGES += \
+    hostapd \
+    hostapd_cli
+
 # Bluetooth audio (A2DP) HAL from bluedroid
 PRODUCT_PACKAGES += \
     audio.a2dp.default

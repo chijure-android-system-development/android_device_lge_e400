@@ -52,4 +52,15 @@ include $(BUILD_STATIC_LIBRARY)
 
 ########################
 
+# for hostapd, which talks to wlan.ko over nl80211
+include $(CLEAR_VARS)
+LOCAL_MODULE := lib_driver_cmd_nl80211
+LOCAL_SHARED_LIBRARIES := libc libcutils
+LOCAL_CFLAGS := $(L_CFLAGS)
+LOCAL_SRC_FILES := driver_cmd_nl80211.c
+LOCAL_C_INCLUDES := $(WPA_SUPPL_DIR_INCLUDE) external/libnl-headers
+include $(BUILD_STATIC_LIBRARY)
+
+########################
+
 endif

@@ -53,7 +53,9 @@ Build: `lunch cm_e400-userdebug && make -j8 otapackage`.
 
 ### What works
 
-Boot, WiFi, Bluetooth (music over A2DP and calls through a headset), speaker/headset audio, GPS, sensors, photo
+Boot, WiFi, Bluetooth (music over A2DP and calls through a headset), speaker/headset audio, GPS, sensors, WiFi
+hotspot (WPA2, client association and DHCP; internet sharing over mobile data
+is untested), photo
 capture (2048x1536), zram (80 MB, `prebuilt/30zram`), USB mass storage screen
 laid out for 240x320, stock LG charging animation, USB OTG host (see below).
 

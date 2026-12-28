@@ -95,6 +95,15 @@ WIFI_DRIVER_MODULE_NAME := wlan
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_wext
 BOARD_WPA_SUPPLICANT_DRIVER := WEXT
 WPA_SUPPLICANT_VERSION := VER_0_8_X
+# WiFi hotspot: builds hostapd and makes netd drive it (wlan.ko does AP over nl80211)
+BOARD_HOSTAPD_DRIVER := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_nl80211
+# netd refuses to start the AP unless "fwreload" succeeds; wlan.ko switches mode
+# by itself over nl80211, so the path is only written to a dummy file
+WIFI_DRIVER_FW_PATH_STA := "sta"
+WIFI_DRIVER_FW_PATH_AP := "ap"
+WIFI_DRIVER_FW_PATH_P2P := "p2p"
+WIFI_DRIVER_FW_PATH_PARAM := "/data/misc/wifi/fwpath"
 BOARD_WEXT_NO_COMBO_SCAN := true
 
 BOARD_VOLD_MAX_PARTITIONS := 22
