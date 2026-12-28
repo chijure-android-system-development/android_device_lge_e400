@@ -143,7 +143,6 @@ static void lge_power_init(struct power_module *module)
     sysfs_write(CPUFREQ_INTERACTIVE "hispeed_freq", nom_freq);
     sysfs_write(CPUFREQ_INTERACTIVE "go_hispeed_load", "50");
     sysfs_write(CPUFREQ_INTERACTIVE "above_hispeed_delay", "100000");
-    sysfs_write(CPUFREQ_INTERACTIVE "input_boost", "1");
 
     powmod->inited = 1;
 
@@ -187,8 +186,6 @@ static void lge_power_set_interactive(struct power_module *module, int on)
      */
 
     sysfs_write(CPUFREQ_CPU0 "scaling_max_freq", on ? max_freq : nom_freq);
-
-    sysfs_write(CPUFREQ_INTERACTIVE "input_boost", on ? "1" : "0");
 }
 
 static void lge_power_hint(struct power_module *module, power_hint_t hint,
